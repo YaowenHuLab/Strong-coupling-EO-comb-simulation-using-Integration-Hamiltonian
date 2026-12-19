@@ -44,6 +44,8 @@ $$
 \kappa = \kappa_e + \kappa_i.
 $$
 
+The model assumes a small fractional energy loss per round trip ($\kappa t_R \ll 1$).
+
 The intracavity modal amplitudes $\mathbf{a}$ obey the field evolution equation
 
 $$
