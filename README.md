@@ -13,7 +13,7 @@ The default example uses a 3 GHz drive and a 10 mW pump. The horizontal axis giv
 The EO interaction accumulated over one round trip of duration $t_R$ determines the field propagator
 
 $$
-U(\varphi)=\exp\left[i\int_0^{t_R}g(\varphi,\tau)\,d\tau\right].
+U(\varphi)=\exp\left[i\int_0^{t_R}g(\varphi,\tau)\thinspace d\tau\right].
 $$
 
 For the single-tone drive in this example, the integrated phase is $-\beta_1\sin\varphi$. The notebook retains the full exponential. With $f_R=1/t_R$ and pump detuning $\Delta=\omega_0-\omega_p$, the discrete-time evolution coefficient is
@@ -25,13 +25,13 @@ $$
 The Fourier coefficient $G_m$ describes the transition from optical mode $\mu$ to mode $\mu+m$ in one round trip.
 
 $$
-G_m=\frac{1}{2\pi}\int_0^{2\pi}G(\varphi)e^{-im\varphi}\,d\varphi.
+G_m=\frac{1}{2\pi}\int_0^{2\pi}G(\varphi)e^{-im\varphi}\thinspace d\varphi.
 $$
 
 The Integration Hamiltonian in the frequency basis is
 
 $$
-\hat H_{\mathrm{ig}}=\sum_{\mu,m}G_m\,\hat a_{\mu+m}^{\dagger}\hat a_\mu,
+\hat H_{\mathrm{ig}}=\sum_{\mu,m}G_m\thinspace \hat a_{\mu+m}^{\dagger}\hat a_\mu,
 \qquad
 [H_{\mathrm{ig}}]_{\nu\mu}=G_{\nu-\mu}.
 $$
@@ -47,10 +47,7 @@ $$
 The intracavity modal amplitudes $\mathbf{a}$ obey the field evolution equation
 
 $$
-\frac{d\mathbf{a}}{dt}
-= -iH_{\mathrm{ig}}\mathbf{a}
-- \frac{\kappa}{2}\mathbf{a}
-+ \sqrt{\kappa_e}\,a_{\mathrm{in}}\mathbf{e}_0.
+\frac{d\mathbf{a}}{dt} = -iH_{\mathrm{ig}}\mathbf{a} - \frac{\kappa}{2}\mathbf{a} + \sqrt{\kappa_e}\thinspace a_{\mathrm{in}}\mathbf{e}_0.
 $$
 
 The three terms describe electro-optic mode coupling, field decay and injection into the pump mode $\mu=0$. Here $d\mathbf{a}/dt$ denotes the round-trip difference $(\mathbf{a}_{j+1}-\mathbf{a}_j)/t_R$. At steady state the field repeats every round trip, so the left-hand side vanishes.
@@ -67,7 +64,7 @@ At $f_R=3$ GHz, $\kappa_i/(2\pi)=\kappa_e/(2\pi)\simeq 50.306$ MHz. The input se
 The directly transmitted pump and the field leaving the cavity interfere at the through port. The normalized field and modal power are
 
 $$
-s_\mu=\delta_{\mu0}-\frac{\sqrt{\kappa_e}\,a_\mu}{a_{\mathrm{in}}},
+s_\mu=\delta_{\mu0}-\frac{\sqrt{\kappa_e}\thinspace a_\mu}{a_{\mathrm{in}}},
 \qquad P_\mu=P_{\mathrm{in}}|s_\mu|^2.
 $$
 
