@@ -38,19 +38,28 @@ $$
 
 ## Steady-state spectrum
 
-At steady state the field repeats every round trip. The notebook solves the discrete-time Heisenberg equation for the intracavity amplitudes $\mathbf a$, with $\mathbf e_0$ selecting the pump mode.
+The total cavity energy decay rate is the sum of the external coupling rate and the intrinsic loss rate,
 
 $$
-\left(iH_{\mathrm{ig}}+\frac{\kappa_i+\kappa_e}{2}I\right)\mathbf a
-=\sqrt{\kappa_e}\,a_{\mathrm{in}}\mathbf e_0.
+\kappa = \kappa_e + \kappa_i.
 $$
 
-The intrinsic and external energy decay rates are $\kappa_i$ and $\kappa_e$. The defaults correspond to 90% intrinsic energy retention and 10% power coupling per round trip.
+The intracavity modal amplitudes $\mathbf{a}$ obey the field evolution equation
+
+$$
+\frac{d\mathbf{a}}{dt}
+= -iH_{\mathrm{ig}}\mathbf{a}
+- \frac{\kappa}{2}\mathbf{a}
++ \sqrt{\kappa_e}\,a_{\mathrm{in}}\mathbf{e}_0.
+$$
+
+The three terms describe electro-optic mode coupling, field decay and injection into the pump mode $\mu=0$. Here $d\mathbf{a}/dt$ denotes the round-trip difference $(\mathbf{a}_{j+1}-\mathbf{a}_j)/t_R$. At steady state the field repeats every round trip, so the left-hand side vanishes.
+
+The defaults correspond to 90% intrinsic energy retention and 10% power coupling per round trip.
 
 $$
 e^{-\kappa_i t_R}=0.90,\qquad
-1-e^{-\kappa_e t_R}=0.10,\qquad
-\kappa=\kappa_i+\kappa_e.
+1-e^{-\kappa_e t_R}=0.10.
 $$
 
 At $f_R=3$ GHz, $\kappa_i/(2\pi)=\kappa_e/(2\pi)\simeq 50.306$ MHz. The input setting `Ein` specifies the pump power in mW. The solver uses $P_{\mathrm{in}}$ in watts and $a_{\mathrm{in}}=\sqrt{P_{\mathrm{in}}}$ for a real pump amplitude.
